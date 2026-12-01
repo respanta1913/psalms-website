@@ -666,3 +666,19 @@ cite a{color:var(--coral);font-weight:700}
 .morepost{margin-top:36px;border-top:1px solid var(--line);padding-top:24px;display:grid;gap:10px;font-size:16.5px}
 .morepost a{color:var(--coral);font-weight:700;text-decoration:none}
 @media(max-width:600px){.prose{font-size:17px}}
+
+/* ===== temporary holiday decor (Dec 1, 2026 to Jan 2, 2027 only, added by site.js) ===== */
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.75;animation:snowfall linear infinite}
+@keyframes snowfall{to{transform:translate3d(var(--dx),110vh,0)}}
+.lights{position:absolute;left:0;right:0;bottom:-11px;height:22px;display:flex;justify-content:space-around;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse 50% 100% at 50% 0,transparent 92%,rgba(255,255,255,.35) 93%,transparent 97%) 0 -11px/60px 22px repeat-x}
+.lights b{width:8px;height:12px;border-radius:50% 50% 45% 45%;margin-top:6px;box-shadow:0 0 10px 2px currentColor;animation:twinkle 1.8s ease-in-out infinite alternate}
+.lights b:nth-child(4n+1){color:#EF7A63;background:#EF7A63}
+.lights b:nth-child(4n+2){color:#D9A54A;background:#D9A54A;animation-delay:.45s}
+.lights b:nth-child(4n+3){color:#6FD3A6;background:#6FD3A6;animation-delay:.9s}
+.lights b:nth-child(4n){color:#fff;background:#fff;animation-delay:1.35s}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+.holiday-note{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font-size:13px;font-weight:600;color:var(--gold)}
+@media(max-width:1060px){.holiday-note{display:none}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.lights b{animation:none;opacity:.9}}

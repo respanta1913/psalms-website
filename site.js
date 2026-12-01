@@ -233,5 +233,29 @@
     setTimeout(() => { em.textContent = 'Copy'; b.classList.remove('done'); }, 1800);
   }));
 
+
+  // temporary holiday decor: shows from Dec 1, 2026 through Jan 2, 2027 only, then switches itself off
+  const now = new Date();
+  if (now >= new Date(2026, 11, 1) && now < new Date(2027, 0, 3)) {
+    $$('.hero, .phero').forEach(sec => {
+      const sn = document.createElement('div');
+      sn.className = 'snow'; sn.setAttribute('aria-hidden', 'true');
+      let h = '';
+      for (let k = 0; k < 42; k++) {
+        const size = 2 + Math.random() * 4;
+        h += `<i style="left:${Math.random() * 100}%;width:${size}px;height:${size}px;--dx:${(Math.random() * 80 - 40).toFixed(0)}px;animation-duration:${(9 + Math.random() * 12).toFixed(1)}s;animation-delay:-${(Math.random() * 20).toFixed(1)}s;opacity:${(.35 + Math.random() * .5).toFixed(2)}"></i>`;
+      }
+      sn.innerHTML = h;
+      sec.prepend(sn);
+    });
+    const hd = $('.head');
+    if (hd) {
+      const li = document.createElement('div');
+      li.className = 'lights'; li.setAttribute('aria-hidden', 'true');
+      li.innerHTML = '<b></b>'.repeat(Math.max(12, Math.round(innerWidth / 60)));
+      hd.appendChild(li);
+    }
+  }
+
   const y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 }
