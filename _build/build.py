@@ -421,10 +421,10 @@ def fmt_date(d):
 
 def insights():
     cards = ''.join(f'''<a class="post" href="{a['slug']}.html" data-reveal data-d="{min(i + 1, 5)}"><div class="pmeta"><span>{a['kicker']}</span><span>{fmt_date(a['date'])} &middot; {a['minutes']} min read</span></div><h3>{a['title']}</h3><p>{a['description']}</p><span class="more">Read the article {AR}</span></a>''' for i, a in enumerate(ARTICLES))
-    body = phero('Insights', 'Notes from the puzzle table.', 'Plain-English articles on cleanup, catch-up and making your numbers useful. New pieces every month.') + f'''
+    body = phero('Insights', 'Notes from the puzzle table.', 'Articles on cleanup, catch-up and making your numbers useful. New pieces every month.') + f'''
 <section class="sec"><div class="wrap"><div class="posts">{cards}</div></div></section>'''
     page('insights.html', 'Bookkeeping Insights & Articles | Psalms Bookkeeping Solutions',
-         'Plain-English articles on bookkeeping cleanup, catch-up and turning your numbers into decisions, from Psalms Bookkeeping Solutions.', body)
+         'Articles on bookkeeping cleanup, catch-up and turning your numbers into decisions, from Psalms Bookkeeping Solutions.', body)
 
 def article_pages():
     for i, a in enumerate(ARTICLES):
