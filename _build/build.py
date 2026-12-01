@@ -214,7 +214,7 @@ INDUSTRIES = [
 
 # ---------- pages ----------
 def home():
-    marquee_items = ['Months behind', 'Uncategorized transactions', 'Unreconciled', 'Duplicates', 'Undeposited funds', 'Missing receipts', 'Personal spending mixed in', "Opening balances that don't tie", 'Three bookkeepers ago']
+    marquee_items = ['Months behind', 'Uncategorized transactions', 'Unreconciled accounts', 'Duplicates', 'Undeposited funds', 'Missing receipts', 'Personal spending mixed in', "Opening balances that don't tie", 'Three bookkeepers ago']
     mq = ''.join(f'<span>{m}</span>' for m in marquee_items) * 2
     v1 = ''.join(f'<span style="left:{l}%;top:{t}%;transform:rotate({r}deg);--tx:{tx}px;--ty:{ty}px"></span>' for l, t, r, tx, ty in
                  [(8, 18, -18, 30, 20), (40, 8, 14, 0, 30), (70, 22, -10, -30, 18), (20, 58, 12, 34, -8), (55, 55, -16, 0, -6)])
