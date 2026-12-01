@@ -67,7 +67,7 @@ ARTICLES = [
 
 <h2>The good news</h2>
 <p>Every set of books can be finished. Every number has a place, even the ones that have been out of place for a long time. The hardest part is usually deciding to start.</p>
-<p>Our diagnostic review starts at $350 and gives you a clear picture of what it will take before you commit to anything else.</p>
+<p>Our diagnostic review gives you a clear picture of what it will take before you commit to anything else.</p>
 ''',
     },
 ]

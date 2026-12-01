@@ -139,13 +139,13 @@ PIECES = [  # messy, detail, fixed, detail   (illustration)
 ]
 SCATTER = [(-14, -18, -7), (10, 14, 5), (-8, 22, 9), (16, -12, -4), (-4, 8, 6), (12, -20, -9), (-16, 6, 4), (8, 18, -6), (-10, -10, 8)]
 
-FAQ_DIAG = ('What is the diagnostic review?', 'A paid, in-depth look at your books before anyone commits to a cleanup. We go through your QuickBooks file, bank and credit card activity and last tax return, then tell you exactly what is wrong, what it takes to fix and what it will cost. It starts at $350.')
+FAQ_DIAG = ('What is the diagnostic review?', 'An in-depth look at your books before anyone commits to a cleanup. We go through your QuickBooks file, bank and credit card activity and last tax return, then tell you exactly what is wrong, what it takes to fix and what it will cost.')
 FAQ_CLEAN = ('What does a cleanup actually involve?', 'It starts with the diagnostic review. Then we catch up the missing months, reconcile every bank and credit card account to its statements, correct what was coded wrong and tie your opening balances to your last tax return. You get progress reports along the way, so you always know where things stand.')
 FAQ_FAR = ('How far behind is too far behind?', "There's no point of no return. We've caught up books that were months, even years behind. The diagnostic review shows how many pieces are missing, and you get a fixed quote before any cleanup work begins.")
 FAQ_CPA = ('Do you replace my CPA?', 'No. We keep your books complete all year and work alongside your CPA. At tax time they get a finished file instead of a box of questions, which tends to make everyone happier.')
 FAQ_WHERE = ('Do you only work with businesses near Roseville?', "Not at all. We're based in Roseville and work virtually with businesses across California and the West Coast, including Los Angeles.")
 FAQ_SOFT = ('What software do you use?', 'QuickBooks Online is home base. Your monthly reports are delivered through a secure client portal, so nothing important ends up buried in an email thread.')
-FAQ_PRICE = ('How is pricing set?', 'The diagnostic review starts at $350, and cleanup is then quoted as a fixed project. Monthly packages start at $500 for Basic and $1,200 for Standard, with Premium priced to fit. Every quote depends on the volume and complexity of your books.')
+FAQ_PRICE = ('How is pricing set?', 'Every cleanup starts with a diagnostic review and is then quoted as a fixed project. Monthly packages start at $500 for Basic and $1,200 for Standard, with Premium priced to fit. Every quote depends on the volume and complexity of your books.')
 FAQ = [FAQ_DIAG, FAQ_CLEAN, FAQ_FAR, FAQ_CPA, FAQ_WHERE, FAQ_SOFT, FAQ_PRICE]
 
 REVIEWS = [
@@ -307,7 +307,7 @@ def home():
 def services():
     rows = [
         ('cleanup', 'Where most clients start', 'Cleanup and catch-up', 'For books that are behind, tangled or abandoned halfway. We rebuild them into a complete, reconciled set and hand them back better than we found them.',
-         ['Diagnostic review of your file and bank records, from $350', 'Missing months, or years, caught up', 'Every bank and credit card account reconciled to its statements', 'Duplicates, miscoding and personal spending sorted out', 'Opening balances tied to your last tax return', 'A fixed quote and progress reports along the way']),
+         ['Diagnostic review of your file and bank records', 'Missing months, or years, caught up', 'Every bank and credit card account reconciled to its statements', 'Duplicates, miscoding and personal spending sorted out', 'Opening balances tied to your last tax return', 'A fixed quote and progress reports along the way']),
         ('monthly', 'Keeping the picture whole', 'Monthly bookkeeping', 'Once the puzzle is solved, it stays solved. Every month, every transaction finds its place.',
          ['Transactions coded and matched every month', 'Receipts attached where they belong', 'Receivables and payables kept current', 'Year-end file ready for your CPA']),
         ('reconciliations', 'Proof, every month', 'Monthly account reconciliations', 'Bookkeeping says where the money went. Reconciliation proves it, line by line, against the statement.',
@@ -373,10 +373,10 @@ def pricing():
          ['Everything in Standard', '13-week cash flow forecast', 'Annual budget and monthly variance review', 'Quarterly planning session', 'Priority support'], False),
     ]
     cards = ''.join(f'<div class="tier{" pick" if pick else ""}" data-reveal data-d="{i + 1}">{"<span class=badge>Recommended</span>" if pick else ""}<h3>{n}</h3><p class="for">{w}</p>{p}<ul class="checks">{"".join(f"<li>{x}</li>" for x in pts)}</ul>{cta_btn("" if pick else " ghost")}</div>' for i, (n, w, p, pts, pick) in enumerate(tiers))
-    body = phero('Pricing', 'Clear scope. Honest quotes.', 'Every engagement starts with a diagnostic review, from $350. Cleanup is quoted as a fixed project, and monthly packages start at $500.') + f'''
+    body = phero('Pricing', 'Clear scope. Honest quotes.', 'Every engagement starts with a diagnostic review. Cleanup is quoted as a fixed project, and monthly packages start at $500.') + f'''
 <section class="sec" id="cleanup"><div class="wrap">
-<div class="cta" style="margin-bottom:56px" data-reveal><div class="copy"><div class="kicker">Step one</div><h2>Diagnostic review, then cleanup</h2><p class="lead">The diagnostic review, from $350, is an honest look at what's wrong, what it takes to fix and what it will cost. The cleanup is then quoted as a fixed project, with progress reports until it's done.</p>
-<ul class="checks" style="color:var(--on-dark)"><li>Diagnostic review from $350</li><li>Fixed project price for the cleanup</li><li>Progress reports along the way</li><li>Every bank and credit card account reconciled</li><li>Finished file handed to your CPA</li></ul>
+<div class="cta" style="margin-bottom:56px" data-reveal><div class="copy"><div class="kicker">Step one</div><h2>Diagnostic review, then cleanup</h2><p class="lead">The diagnostic review is an honest look at what's wrong, what it takes to fix and what it will cost. The cleanup is then quoted as a fixed project, with progress reports until it's done.</p>
+<ul class="checks" style="color:var(--on-dark)"><li>Diagnostic review before any work begins</li><li>Fixed project price for the cleanup</li><li>Progress reports along the way</li><li>Every bank and credit card account reconciled</li><li>Finished file handed to your CPA</li></ul>
 <div class="btns">{cta_btn()}</div></div>
 <div class="pic">{img('richie-phone', 'Richie Mae Espanta working on a client cleanup')}</div></div>
 <div class="shead"><div data-reveal><div class="kicker">After the cleanup</div><h2>Monthly packages</h2></div><p class="lead" data-reveal data-d="1">Starting prices are below. Your final quote depends on the volume and complexity of your books. Ask about our referral discount.</p></div>
@@ -384,7 +384,7 @@ def pricing():
 </div></section>
 <section class="sec white"><div class="wrap split" style="align-items:start"><div data-reveal><div class="kicker">Questions</div><h2>About pricing</h2></div><div data-reveal data-d="1">{faq_html([FAQ_PRICE, FAQ_DIAG, FAQ_FAR, FAQ_CPA])}</div></div></section>'''
     page('pricing.html', 'Bookkeeping Cleanup & Monthly Bookkeeping Pricing | Psalms Bookkeeping Solutions',
-         'Diagnostic review from $350, fixed-price bookkeeping cleanup, and monthly packages from $500 (Basic) and $1,200 (Standard). Premium priced to fit.', body, faq_schema([FAQ_PRICE, FAQ_DIAG, FAQ_FAR, FAQ_CPA]))
+         'Diagnostic review, fixed-price bookkeeping cleanup, and monthly packages from $500 (Basic) and $1,200 (Standard). Premium priced to fit.', body, faq_schema([FAQ_PRICE, FAQ_DIAG, FAQ_FAR, FAQ_CPA]))
 
 def about():
     vals = [('search', 'Nothing left unexplained', 'Every balance ties to something you can see: a statement, an invoice, a return. If it doesn\'t tie, we keep digging.'),

@@ -23,7 +23,7 @@ Images, `site.css` and `site.js` are plain files in the root. Keep every file in
 - Industries served: construction, trades and specialty contractors, professional services,
   local service businesses, retail and e-commerce. Not real estate.
 - Area: based in Roseville, working with businesses across California and the West Coast.
-- Pricing facts if needed: diagnostic review from $350; Basic from $500/month; Standard from $1,200/month; Premium custom.
+- Pricing facts if needed: Basic from $500/month; Standard from $1,200/month; Premium custom. Never mention a price for the diagnostic review.
 - The only call to action is "Request a quote" (Typeform). No invented statistics, testimonials or client names.
 - Use commas instead of hyphens or em dashes in prose.
 - Richie approves every article before it is published.
