@@ -234,9 +234,9 @@
   }));
 
 
-  // temporary holiday decor: shows from Dec 1, 2026 through Jan 2, 2027 only, then switches itself off
-  const now = new Date();
-  if (now >= new Date(2026, 11, 1) && now < new Date(2027, 0, 3)) {
+  // holiday decor: comes back every year from Dec 1 through Jan 2, and is hidden the rest of the year
+  const now = new Date(), mo = now.getMonth(), dy = now.getDate();
+  if (mo === 11 || (mo === 0 && dy <= 2)) {
     $$('.hero, .phero').forEach(sec => {
       const sn = document.createElement('div');
       sn.className = 'snow'; sn.setAttribute('aria-hidden', 'true');

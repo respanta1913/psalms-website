@@ -667,7 +667,7 @@ cite a{color:var(--coral);font-weight:700}
 .morepost a{color:var(--coral);font-weight:700;text-decoration:none}
 @media(max-width:600px){.prose{font-size:17px}}
 
-/* ===== temporary holiday decor (Dec 1, 2026 to Jan 2, 2027 only, added by site.js) ===== */
+/* ===== yearly holiday decor (every Dec 1 to Jan 2, added by site.js) ===== */
 .snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.75;animation:snowfall linear infinite}
 @keyframes snowfall{to{transform:translate3d(var(--dx),110vh,0)}}
