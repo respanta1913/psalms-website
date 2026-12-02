@@ -682,3 +682,11 @@ cite a{color:var(--coral);font-weight:700}
 .holiday-note{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font-size:13px;font-weight:600;color:var(--gold)}
 @media(max-width:1060px){.holiday-note{display:none}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}.lights b{animation:none;opacity:.9}}
+
+/* ===== keep Richie's face in frame on every screen size ===== */
+.photo img,.cta .pic img,.portrait img{object-position:50% 18%}
+@media(max-width:900px){
+  .phero .photo{aspect-ratio:4/5;max-height:none;width:100%;max-width:440px;margin:0 auto}
+  .cta .pic{min-height:0;aspect-ratio:4/3}
+  .cta .pic img{object-position:50% 22%}
+}
