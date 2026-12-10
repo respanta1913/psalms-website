@@ -234,26 +234,37 @@
   }));
 
 
-  // holiday decor: comes back every year from Dec 1 through Jan 2, and is hidden the rest of the year
+  // holiday decor: formal and subtle, comes back every year from Dec 1 through Jan 2, hidden the rest of the year
   const now = new Date(), mo = now.getMonth(), dy = now.getDate();
   if (mo === 11 || (mo === 0 && dy <= 2)) {
+    const bauble = (len, r) => {
+      const h = len + 6 + r * 2 + 4, cx = r + 2;
+      return `<svg width="${cx * 2}" height="${h}" viewBox="0 0 ${cx * 2} ${h}" aria-hidden="true">
+        <line x1="${cx}" y1="0" x2="${cx}" y2="${len}" stroke="#D9A54A" stroke-width="1" opacity=".7"/>
+        <rect x="${cx - 3.5}" y="${len}" width="7" height="5" rx="1" fill="#D9A54A"/>
+        <circle cx="${cx}" cy="${len + 5 + r}" r="${r}" fill="rgba(217,165,74,.10)" stroke="#D9A54A" stroke-width="1.3"/>
+        <path d="M${cx - r * .55} ${len + 5 + r * .55} a${r * .7} ${r * .7} 0 0 1 ${r * .45} ${-r * .38}" fill="none" stroke="#F2DCA0" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+        <line x1="${cx - r}" y1="${len + 5 + r}" x2="${cx + r}" y2="${len + 5 + r}" stroke="#D9A54A" stroke-width=".8" opacity=".55"/>
+      </svg>`;
+    };
     $$('.hero, .phero').forEach(sec => {
-      const sn = document.createElement('div');
-      sn.className = 'snow'; sn.setAttribute('aria-hidden', 'true');
-      let h = '';
-      for (let k = 0; k < 42; k++) {
-        const size = 2 + Math.random() * 4;
-        h += `<i style="left:${Math.random() * 100}%;width:${size}px;height:${size}px;--dx:${(Math.random() * 80 - 40).toFixed(0)}px;animation-duration:${(9 + Math.random() * 12).toFixed(1)}s;animation-delay:-${(Math.random() * 20).toFixed(1)}s;opacity:${(.35 + Math.random() * .5).toFixed(2)}"></i>`;
-      }
-      sn.innerHTML = h;
-      sec.prepend(sn);
+      const bb = document.createElement('div');
+      bb.className = 'baubles'; bb.setAttribute('aria-hidden', 'true');
+      bb.innerHTML = bauble(10, 7) + bauble(22, 10) + bauble(10, 7);
+      const sp = document.createElement('div');
+      sp.className = 'sparkles'; sp.setAttribute('aria-hidden', 'true');
+      sp.innerHTML = [[8, 30, 0], [22, 62, 1.2], [38, 18, 2.1], [55, 48, .6], [70, 26, 3], [84, 66, 1.7], [30, 84, 2.6]]
+        .map(([x, y, d]) => `<i style="left:${x}%;top:${y}%;animation-delay:-${d}s"></i>`).join('');
+      sec.prepend(sp); sec.prepend(bb);
     });
     const hd = $('.head');
-    if (hd) {
-      const li = document.createElement('div');
-      li.className = 'lights'; li.setAttribute('aria-hidden', 'true');
-      li.innerHTML = '<b></b>'.repeat(Math.max(12, Math.round(innerWidth / 60)));
-      hd.appendChild(li);
+    if (hd) { const rule = document.createElement('div'); rule.className = 'hol-rule'; rule.setAttribute('aria-hidden', 'true'); hd.appendChild(rule); }
+    const legal = $('.foot .legal');
+    if (legal) {
+      const note = document.createElement('p');
+      note.className = 'hol-note';
+      note.innerHTML = '<span>Season&rsquo;s greetings from Psalms Bookkeeping Solutions. Wishing you a well-balanced New Year.</span>';
+      legal.parentNode.insertBefore(note, legal);
     }
   }
 

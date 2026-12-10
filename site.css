@@ -667,21 +667,23 @@ cite a{color:var(--coral);font-weight:700}
 .morepost a{color:var(--coral);font-weight:700;text-decoration:none}
 @media(max-width:600px){.prose{font-size:17px}}
 
-/* ===== yearly holiday decor (every Dec 1 to Jan 2, added by site.js) ===== */
-.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.75;animation:snowfall linear infinite}
-@keyframes snowfall{to{transform:translate3d(var(--dx),110vh,0)}}
-.lights{position:absolute;left:0;right:0;bottom:-11px;height:22px;display:flex;justify-content:space-around;pointer-events:none;z-index:1;
-  background:radial-gradient(ellipse 50% 100% at 50% 0,transparent 92%,rgba(255,255,255,.35) 93%,transparent 97%) 0 -11px/60px 22px repeat-x}
-.lights b{width:8px;height:12px;border-radius:50% 50% 45% 45%;margin-top:6px;box-shadow:0 0 10px 2px currentColor;animation:twinkle 1.8s ease-in-out infinite alternate}
-.lights b:nth-child(4n+1){color:#EF7A63;background:#EF7A63}
-.lights b:nth-child(4n+2){color:#D9A54A;background:#D9A54A;animation-delay:.45s}
-.lights b:nth-child(4n+3){color:#6FD3A6;background:#6FD3A6;animation-delay:.9s}
-.lights b:nth-child(4n){color:#fff;background:#fff;animation-delay:1.35s}
-@keyframes twinkle{from{opacity:.35}to{opacity:1}}
-.holiday-note{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font-size:13px;font-weight:600;color:var(--gold)}
-@media(max-width:1060px){.holiday-note{display:none}}
-@media(prefers-reduced-motion:reduce){.snow{display:none}.lights b{animation:none;opacity:.9}}
+/* ===== yearly holiday decor (every Dec 1 to Jan 2, added by site.js): formal, gold, subtle ===== */
+.hol-rule{position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(217,165,74,.75) 22%,rgba(217,165,74,.75) 78%,transparent)}
+.hol-rule::after{content:"";position:absolute;left:50%;top:-3.5px;width:7px;height:7px;background:#D9A54A;transform:translateX(-50%) rotate(45deg)}
+.baubles{position:absolute;top:78px;left:50%;transform:translateX(-50%);display:flex;gap:30px;align-items:flex-start;pointer-events:none;z-index:2}
+.baubles svg{display:block;overflow:visible;transform-origin:50% 0;animation:sway 8s ease-in-out infinite alternate}
+.baubles svg:nth-child(2){animation-delay:-3s;animation-duration:9s}
+.baubles svg:nth-child(3){animation-delay:-5s;animation-duration:7.5s}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.sparkles{position:absolute;top:0;right:0;width:min(520px,60vw);height:240px;pointer-events:none;z-index:0}
+.sparkles i{position:absolute;width:9px;height:9px;background:#E8C77A;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:.18;animation:shimmer 4.5s ease-in-out infinite alternate}
+@keyframes shimmer{from{opacity:.12}to{opacity:.55}}
+.hol-note{display:flex;align-items:center;gap:12px;margin:40px 0 0;color:#D9A54A;font-size:14.5px;font-weight:600;letter-spacing:.01em}
+.hol-note::before,.hol-note::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(217,165,74,.5))}
+.hol-note::after{background:linear-gradient(90deg,rgba(217,165,74,.5),transparent)}
+.hol-note span{text-align:center}
+@media(max-width:600px){.baubles{top:68px;gap:22px}.sparkles{height:160px}.hol-note{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.baubles svg,.sparkles i{animation:none}}
 
 /* ===== keep Richie's face in frame on every screen size ===== */
 .photo img,.cta .pic img,.portrait img{object-position:50% 18%}
