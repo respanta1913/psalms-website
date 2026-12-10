@@ -684,6 +684,14 @@ cite a{color:var(--coral);font-weight:700}
 .hol-note span{text-align:center}
 @media(max-width:600px){.baubles{top:68px;gap:22px}.sparkles{height:160px}.hol-note{font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.baubles svg,.sparkles i{animation:none}}
+/* wreath and red bows (part of the yearly holiday decor) */
+.wreath{position:absolute;top:75px;left:50%;transform:translateX(-50%);pointer-events:none;z-index:2;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.wreath svg{display:block;width:92px;height:auto;transform-origin:50% 0;animation:sway 9s ease-in-out infinite alternate}
+.rulebow{position:absolute;bottom:-13px;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.rulebow.l{left:22%}.rulebow.r{right:22%}
+@media(max-width:600px){.wreath{top:64px}.wreath svg{width:48px;height:auto}.rulebow{display:none}}
+@media(prefers-reduced-motion:reduce){.wreath svg{animation:none}}
+
 
 /* ===== keep Richie's face in frame on every screen size ===== */
 .photo img,.cta .pic img,.portrait img{object-position:50% 18%}

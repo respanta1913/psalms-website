@@ -237,20 +237,47 @@
   // holiday decor: formal and subtle, comes back every year from Dec 1 through Jan 2, hidden the rest of the year
   const now = new Date(), mo = now.getMonth(), dy = now.getDate();
   if (mo === 11 || (mo === 0 && dy <= 2)) {
-    const bauble = (len, r) => {
-      const h = len + 6 + r * 2 + 4, cx = r + 2;
-      return `<svg width="${cx * 2}" height="${h}" viewBox="0 0 ${cx * 2} ${h}" aria-hidden="true">
-        <line x1="${cx}" y1="0" x2="${cx}" y2="${len}" stroke="#D9A54A" stroke-width="1" opacity=".7"/>
-        <rect x="${cx - 3.5}" y="${len}" width="7" height="5" rx="1" fill="#D9A54A"/>
-        <circle cx="${cx}" cy="${len + 5 + r}" r="${r}" fill="rgba(217,165,74,.10)" stroke="#D9A54A" stroke-width="1.3"/>
-        <path d="M${cx - r * .55} ${len + 5 + r * .55} a${r * .7} ${r * .7} 0 0 1 ${r * .45} ${-r * .38}" fill="none" stroke="#F2DCA0" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
-        <line x1="${cx - r}" y1="${len + 5 + r}" x2="${cx + r}" y2="${len + 5 + r}" stroke="#D9A54A" stroke-width=".8" opacity=".55"/>
+    const RED = '#A8202A', RED_D = '#7E1219', RED_L = '#D04A4F';
+    const bow = (w) => {
+      // classic red bow: two loops, knot and two tails
+      const h = w * .8, c = w / 2;
+      return `<svg width="${w}" height="${h}" viewBox="0 0 40 32" aria-hidden="true">
+        <path d="M20 13 L12 30 L16 27 L18 31 Z" fill="${RED_D}"/><path d="M20 13 L28 30 L24 27 L22 31 Z" fill="${RED_D}"/>
+        <path d="M20 12 C14 2 3 3 4 10 C5 17 14 16 20 12 Z" fill="${RED}"/><path d="M20 12 C26 2 37 3 36 10 C35 17 26 16 20 12 Z" fill="${RED}"/>
+        <path d="M18 11 C14 6 8 6 8 9.5" fill="none" stroke="${RED_L}" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+        <path d="M22 11 C26 6 32 6 32 9.5" fill="none" stroke="${RED_L}" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+        <rect x="16.5" y="8.5" width="7" height="7.5" rx="2.2" fill="${RED_D}"/><rect x="17.6" y="9.4" width="2" height="5.5" rx="1" fill="${RED_L}" opacity=".55"/>
+      </svg>`;
+    };
+    const wreath = () => {
+      // deep green wreath of layered leaves, red berries, gold glints, red bow at top, hung on a red ribbon
+      const W = 84, cx = 42, cy = 52, R = 26;
+      const greens = ['#174632', '#1F5A3D', '#2B6E4B', '#225C40'];
+      let leaves = '', berries = '', glints = '';
+      for (let k = 0; k < 44; k++) {
+        const a = k / 44 * Math.PI * 2, rr = R + (k % 3 - 1) * 4.2;
+        const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr, deg = a * 180 / Math.PI + 90 + (k % 2 ? 28 : -28);
+        leaves += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7.2" ry="3" transform="rotate(${deg.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${greens[k % 4]}"/>`;
+      }
+      [20, 65, 110, 150, 200, 245, 290, 330].forEach((d, k) => {
+        const a = d * Math.PI / 180, rr = R + (k % 2 ? 3 : -3), x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+        berries += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="${RED}"/><circle cx="${(x - .7).toFixed(1)}" cy="${(y - .7).toFixed(1)}" r=".8" fill="#F4B3B3" opacity=".8"/>`;
+      });
+      [40, 130, 175, 260, 310].forEach(d => {
+        const a = d * Math.PI / 180, x = cx + Math.cos(a) * (R + 1), y = cy + Math.sin(a) * (R + 1);
+        glints += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.3" fill="#E8C77A"/>`;
+      });
+      return `<svg width="${W}" height="${cy + R + 10}" viewBox="0 0 ${W} ${cy + R + 10}" aria-hidden="true">
+        <path d="M${cx} 0 L${cx} ${cy - R - 6}" stroke="${RED}" stroke-width="2.2"/>
+        <circle cx="${cx}" cy="${cy}" r="${R + 6}" fill="none" stroke="#123726" stroke-width="7" opacity=".55"/>
+        ${leaves}${berries}${glints}
+        <g transform="translate(${cx - 20} ${cy - R - 17}) scale(1)">${bow(40).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>
       </svg>`;
     };
     $$('.hero, .phero').forEach(sec => {
       const bb = document.createElement('div');
-      bb.className = 'baubles'; bb.setAttribute('aria-hidden', 'true');
-      bb.innerHTML = bauble(10, 7) + bauble(22, 10) + bauble(10, 7);
+      bb.className = 'wreath'; bb.setAttribute('aria-hidden', 'true');
+      bb.innerHTML = wreath();
       const sp = document.createElement('div');
       sp.className = 'sparkles'; sp.setAttribute('aria-hidden', 'true');
       sp.innerHTML = [[8, 30, 0], [22, 62, 1.2], [38, 18, 2.1], [55, 48, .6], [70, 26, 3], [84, 66, 1.7], [30, 84, 2.6]]
@@ -258,7 +285,11 @@
       sec.prepend(sp); sec.prepend(bb);
     });
     const hd = $('.head');
-    if (hd) { const rule = document.createElement('div'); rule.className = 'hol-rule'; rule.setAttribute('aria-hidden', 'true'); hd.appendChild(rule); }
+    if (hd) {
+      const rule = document.createElement('div'); rule.className = 'hol-rule'; rule.setAttribute('aria-hidden', 'true');
+      rule.innerHTML = `<span class="rulebow l">${bow(36)}</span><span class="rulebow r">${bow(36)}</span>`;
+      hd.appendChild(rule);
+    }
     const legal = $('.foot .legal');
     if (legal) {
       const note = document.createElement('p');
