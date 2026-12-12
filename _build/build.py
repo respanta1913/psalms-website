@@ -149,6 +149,7 @@ FAQ_PRICE = ('How is pricing set?', 'Every cleanup starts with a diagnostic revi
 FAQ = [FAQ_DIAG, FAQ_CLEAN, FAQ_FAR, FAQ_CPA, FAQ_WHERE, FAQ_SOFT, FAQ_PRICE]
 
 REVIEWS = [
+    ('Richie has truly been a blessing as our bookkeeper! She is efficient, organized, always on top of things&hellip;', 'Susan P.', '5-star review on Google'),
     ('Psalms Bookkeeping has been a saving grace to our company. They have helped to clean up our books&hellip; Richie has been amazing at communication and working with our team to keep everything updated.', 'Jeremy R.', 'President, construction company'),
     ('Psalms Bookkeeping has saved my life. Richie has done an amazing job organizing my books in the most professional way I have ever seen. I know I am in good hands and able to communicate with them at any time.', 'Amber Z.', 'Small business client'),
     ('Richie was very keen and strategic. She made everything easy for me. Also, I didn&rsquo;t know bookkeeping can be virtual now, so the process was smoother.', 'Verified client', 'Review on Thumbtack'),
@@ -200,7 +201,7 @@ def reviews():
     one = ''.join(f'''<figure class="rev"><blockquote>{q}</blockquote><figcaption><span class="av" aria-hidden="true">{n[0]}</span><span><b>{n}</b>{r}</span></figcaption></figure>''' for q, n, r in REVIEWS)
     return f'''<section class="sec revsec"><div class="wrap">
 <div class="shead"><div data-reveal><div class="kicker">In their words</div><h2>Said better than we could.</h2></div>
-<p class="lead" data-reveal data-d="1">From clients who handed us their pieces. Read the originals on <a href="{WALL}" rel="noopener" style="color:var(--coral);font-weight:700">Testimonial</a> and <a href="{SOCIAL["Thumbtack"]}" rel="noopener" style="color:var(--coral);font-weight:700">Thumbtack</a>.</p></div></div>
+<p class="lead" data-reveal data-d="1">From clients who handed us their pieces. Read the originals on <a href="https://www.google.com/search?q=Psalms+Bookkeeping+Solutions+LLC" rel="noopener" style="color:var(--coral);font-weight:700">Google</a>, <a href="{WALL}" rel="noopener" style="color:var(--coral);font-weight:700">Testimonial</a> and <a href="{SOCIAL["Thumbtack"]}" rel="noopener" style="color:var(--coral);font-weight:700">Thumbtack</a>.</p></div></div>
 <div class="revrail" data-reveal><div class="revtrack">{one}{one.replace('<figure class="rev">', '<figure class="rev" aria-hidden="true">')}{one.replace('<figure class="rev">', '<figure class="rev" aria-hidden="true">')}</div></div>
 </section>'''
 
