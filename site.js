@@ -234,9 +234,10 @@
   }));
 
 
-  // holiday decor: formal and subtle, comes back every year from Dec 1 through Jan 2, hidden the rest of the year
+  // seasonal decor, every year. Christmas: Dec 1 to Dec 25. New Year: Dec 26 to Jan 2. Hidden the rest of the year.
   const now = new Date(), mo = now.getMonth(), dy = now.getDate();
-  if (mo === 11 || (mo === 0 && dy <= 2)) {
+  const xmas = mo === 11 && dy <= 25, newyear = (mo === 11 && dy >= 26) || (mo === 0 && dy <= 2);
+  if (xmas) {
     const RED = '#A8202A', RED_D = '#7E1219', RED_L = '#D04A4F';
     const bow = (w) => {
       // classic red bow: two loops, knot and two tails
@@ -295,6 +296,51 @@
       const note = document.createElement('p');
       note.className = 'hol-note';
       note.innerHTML = '<span>Season&rsquo;s greetings from Psalms Bookkeeping Solutions. Wishing you a well-balanced New Year.</span>';
+      legal.parentNode.insertBefore(note, legal);
+    }
+  }
+
+  if (newyear) {
+    document.body.classList.add('ny-on');
+    const yr = mo === 11 ? now.getFullYear() + 1 : now.getFullYear();
+    const medallion = () => `<svg width="70" height="92" viewBox="0 0 70 92" aria-hidden="true">
+        <line x1="35" y1="0" x2="35" y2="18" stroke="#D9A54A" stroke-width="1.4"/>
+        <circle cx="35" cy="20" r="2.6" fill="#D9A54A"/>
+        <circle cx="35" cy="56" r="32" fill="#0B1E24" stroke="#D9A54A" stroke-width="1.6"/>
+        <circle cx="35" cy="56" r="27.5" fill="none" stroke="#D9A54A" stroke-width=".7" opacity=".6"/>
+        <text x="35" y="49" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="6.6" font-weight="700" letter-spacing="1.4" fill="#E8C77A">HAPPY</text>
+        <text x="35" y="64" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="14.5" font-weight="800" fill="#F2DCA0">${yr}</text>
+        <path d="M24 70 L46 70" stroke="#D9A54A" stroke-width=".7" opacity=".7"/>
+        <path d="M35 75.5 l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z" fill="#D9A54A"/>
+      </svg>`;
+    const burst = (cls) => {
+      let rays = '';
+      for (let k = 0; k < 14; k++) {
+        const a = k / 14 * Math.PI * 2, x1 = 50 + Math.cos(a) * 9, y1 = 50 + Math.sin(a) * 9, x2 = 50 + Math.cos(a) * 40, y2 = 50 + Math.sin(a) * 40;
+        rays += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/><circle cx="${(50 + Math.cos(a) * 44).toFixed(1)}" cy="${(50 + Math.sin(a) * 44).toFixed(1)}" r="1.4"/>`;
+      }
+      return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#E8C77A" stroke-width="1.1" stroke-linecap="round" fill="#F2DCA0">${rays}</g></svg>`;
+    };
+    $$('.hero, .phero').forEach(sec => {
+      const md = document.createElement('div');
+      md.className = 'ny-medal'; md.setAttribute('aria-hidden', 'true');
+      md.innerHTML = medallion();
+      const fw = document.createElement('div');
+      fw.className = 'ny-fireworks'; fw.setAttribute('aria-hidden', 'true');
+      fw.innerHTML = burst('b1') + burst('b2') + burst('b3');
+      const sp = document.createElement('div');
+      sp.className = 'sparkles'; sp.setAttribute('aria-hidden', 'true');
+      sp.innerHTML = [[8, 30, 0], [22, 62, 1.2], [38, 18, 2.1], [55, 48, .6], [70, 26, 3], [84, 66, 1.7], [30, 84, 2.6]]
+        .map(([x, y, d]) => `<i style="left:${x}%;top:${y}%;animation-delay:-${d}s"></i>`).join('');
+      sec.prepend(sp); sec.prepend(fw); sec.prepend(md);
+    });
+    const hd = $('.head');
+    if (hd) { const rule = document.createElement('div'); rule.className = 'hol-rule'; rule.setAttribute('aria-hidden', 'true'); hd.appendChild(rule); }
+    const legal = $('.foot .legal');
+    if (legal) {
+      const note = document.createElement('p');
+      note.className = 'hol-note';
+      note.innerHTML = `<span>Happy New Year from Psalms Bookkeeping Solutions. Here&rsquo;s to a well-balanced ${yr}.</span>`;
       legal.parentNode.insertBefore(note, legal);
     }
   }
